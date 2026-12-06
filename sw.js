@@ -1,8 +1,9 @@
 // Service Worker — حزمة PWA محلية (مسودة، لم تُنشر ولم تُختبر في متصفح)
-// المشروع: tank-war-3d | الكاش مُصدَّر: tank-war-3d-pwa-v1-ef9d498b
+// المشروع: tank-war-3d | الكاش مُصدَّر: tank-war-3d-pwa-v2-ef9d498b
 // الدمج: انسخ ملفات pwa/ إلى جذر المستودع بجوار index.html ثم سجّل sw.js (انظر install.js)
-const CACHE = 'tank-war-3d-pwa-v1-ef9d498b';
-const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
+// إصلاح 2026-12-06: توليد أيقونات PNG حقيقية في icons/ (كانت مفقودة ففشل addAll ولم يُثبَّت الـSW) + إضافة icon.svg/install.js للـCORE
+const CACHE = 'tank-war-3d-pwa-v2-ef9d498b';
+const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
