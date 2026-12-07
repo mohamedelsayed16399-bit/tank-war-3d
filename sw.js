@@ -2,15 +2,17 @@
 // المشروع: tank-war-3d | الكاش مُصدَّر: tank-war-3d-pwa-v2-ef9d498b
 // الدمج: انسخ ملفات pwa/ إلى جذر المستودع بجوار index.html ثم سجّل sw.js (انظر install.js)
 // إصلاح 2026-12-06: توليد أيقونات PNG حقيقية في icons/ (كانت مفقودة ففشل addAll ولم يُثبَّت الـSW) + إضافة icon.svg/install.js للـCORE
-const CACHE = 'tank-war-3d-pwa-v6-ef9d498b';
+const CACHE = 'tank-war-3d-pwa-v7-ef9d498b';
+const PREFIX = 'tank-war-3d-';
+function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
 const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./models/tank2.glb", "./models/tank3.glb"];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter(isOwnCache).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
