@@ -2,12 +2,14 @@
 // المشروع: tank-war-3d | الكاش مُصدَّر: tank-war-3d-pwa-v2-ef9d498b
 // الدمج: انسخ ملفات pwa/ إلى جذر المستودع بجوار index.html ثم سجّل sw.js (انظر install.js)
 // إصلاح 2026-12-06: توليد أيقونات PNG حقيقية في icons/ (كانت مفقودة ففشل addAll ولم يُثبَّت الـSW) + إضافة icon.svg/install.js للـCORE
-const CACHE = 'tank-war-3d-pwa-v7-ef9d498b';
+const CACHE = 'tank-war-3d-pwa-v8-localmodels';
 const PREFIX = 'tank-war-3d-';
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
-const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./models/tank2.glb", "./models/tank3.glb"];
+const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./models/tank2.glb", "./models/tank3.glb", "./models/tank4.glb", "./models/tile.glb", "./models/detail_rocks.glb", "./models/detail_tree.glb", "./models/enemy_ufo_a.glb"];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)));
+  e.waitUntil(caches.open(CACHE).then((c) =>
+    Promise.all(CORE.map((u) => c.add(u).catch(() => null)))
+  ));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
