@@ -5,7 +5,7 @@
 const CACHE = 'tank-war-3d-pwa-v8-localmodels';
 const PREFIX = 'tank-war-3d-';
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
-const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./models/tank2.glb", "./models/tank3.glb", "./models/tank4.glb", "./models/tile.glb", "./models/detail_rocks.glb", "./models/detail_tree.glb", "./models/enemy_ufo_a.glb"];
+const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./models/tank2.glb", "./models/tank3.glb"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) =>
     Promise.all(CORE.map((u) => c.add(u).catch(() => null)))
